@@ -70,13 +70,7 @@ seq  event
 
 Do not change this rule. Submissions are compared against it exactly.
 
-### I. Understand the system
-
-Read the code before you change it. Be ready to explain how a learner's history
-is stored, how mastery is computed from it, and what will break first as the
-number of attempts grows. No code in this part.
-
-### II. Voiding
+### I. Voiding
 
 Sometimes an attempt must stop counting. It was recorded against the wrong
 student, or the tutor served a broken exercise. `void_attempt` was specified
@@ -88,7 +82,7 @@ Two rules are fixed:
 - A voided attempt does not count toward mastery
 - Nothing is ever removed from a learner's history. This is student academic data
 
-### III. Performance
+### II. Performance
 
 Teachers report that the term timeline page is very slow for learners in the
 intensive cohort. Those learners have tens of thousands of attempts. The page
@@ -102,7 +96,7 @@ The requirement:
 Whatever you precompute must not make recording new attempts slow. The
 performance tests check this. How you get there is your decision.
 
-### IV. Bonus: restoring a voided attempt
+### III. Bonus: restoring a voided attempt
 
 A teacher sometimes voids the wrong attempt and needs to undo it. Restoring
 follows the same rules as voiding: it adds a new event to the history, it never
