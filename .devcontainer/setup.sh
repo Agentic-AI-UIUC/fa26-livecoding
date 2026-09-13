@@ -18,6 +18,9 @@ for d in "$HOME/.local/bin" "$HOME/.claude/bin" "$HOME/bin"; do
   fi
 done
 
+echo "==> lock the spec"
+chmod 444 README.md EXAMPLE.md
+
 echo "==> verifying"
 command -v claude >/dev/null || { echo "FATAL: claude not on PATH"; exit 1; }
 claude --version
