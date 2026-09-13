@@ -1,0 +1,20 @@
+{
+  "name": "tutorlab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "waitFor": "postCreateCommand",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "tutorlab", "onAutoForward": "openBrowser", "visibility": "private" }
+  },
+  "remoteEnv": {
+    "PATH": "/usr/local/bin:${containerEnv:HOME}/.local/bin:${containerEnv:PATH}"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"],
+      "settings": { "terminal.integrated.defaultProfile.linux": "bash" }
+    }
+  },
+  "hostRequirements": { "cpus": 2, "memory": "4gb" }
+}
