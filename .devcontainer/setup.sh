@@ -10,7 +10,7 @@ echo "==> python deps"
 uv sync
 
 echo "==> lock the spec"
-chmod 444 README.md EXAMPLE.md
+chmod 444 README.md
 
 echo "==> verifying"
 uv run python -c "import django; print('django', django.get_version())"

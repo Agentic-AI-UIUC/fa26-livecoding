@@ -23,8 +23,7 @@
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
         "files.readonlyInclude": {
-          "README.md": true,
-          "EXAMPLE.md": true
+          "README.md": true
         }
       }
     }

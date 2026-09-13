@@ -70,9 +70,6 @@ seq  event
 
 Do not change this rule. Submissions are compared against it exactly.
 
-`EXAMPLE.md` walks through one learner from first attempt to a void, with the
-exact return value of every call.
-
 ## Requirements
 
 Both of these are expected. Do them in whichever order you think is right, and
@@ -80,23 +77,18 @@ be ready to say why.
 
 ### I. Voiding
 
-Sometimes an attempt must stop counting. Examples: it was recorded against the
-wrong student, or the tutor served a broken exercise. `void_attempt` was
-specified last spring and never implemented. Calling it currently raises
+Sometimes an attempt must stop counting. It was recorded against the wrong
+student, or the tutor served a broken exercise. `void_attempt` was specified
+last spring and never implemented. Calling it currently raises
 `NotImplementedError`.
 
-Requirements:
+Two rules are fixed:
 
-- Voiding adds a new event to the learner's history. It never modifies or
-  removes an existing event. This is student academic data
-- A voided attempt stops counting toward mastery. This applies to every point
-  in history, including points before the void was recorded. Example: the attempt at
-  `seq` 1 is voided by an event at `seq` 10. `mastery_at(learner, 2)` must no
-  longer count the attempt at `seq` 1
-- The history still contains both the original attempt and the void event. The
-  void event records who performed it and when
-- Voiding an event that is not an attempt, does not exist, or is already voided
-  raises an error
+- A voided attempt does not count toward mastery
+- Nothing is ever removed from a learner's history. This is student academic data
+
+Everything else about voiding is your decision. Four tests in
+`tests/test_voiding.py` cover the two fixed rules. Write tests for the rest.
 
 ### II. Performance
 
@@ -109,9 +101,8 @@ The requirement:
 > Computing mastery as of attempt 4,000 must not require replaying every attempt
 > in a 20,000-attempt history.
 
-Whatever you precompute must not make recording new attempts slow. You should
-be able to state what your approach costs in memory and why that cost is
-acceptable.
+Whatever you precompute must not make recording new attempts slow. The
+performance tests check this. How you get there is your decision.
 
 ## III (Bonus). Restoring a voided attempt
 
@@ -128,12 +119,12 @@ No tests are provided for this. Write your own.
 ```
 uv run pytest                            # all tests
 uv run pytest tests/test_acceptance.py   # existing behavior. These pass today and must keep passing.
-uv run pytest tests/test_voiding.py      # the missing feature
+uv run pytest tests/test_voiding.py      # the two fixed rules. Add your own.
 uv run pytest tests/test_performance.py  # the scaling requirement. Slower to run.
 ```
 
-The tests are the specification. If this document and a test disagree, follow
-the test, and tell us you found the disagreement.
+The acceptance tests define existing behavior. The voiding tests cover only the
+two fixed rules; tests for your own decisions are part of the work.
 
 ## Run it
 
