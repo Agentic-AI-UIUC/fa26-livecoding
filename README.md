@@ -88,9 +88,6 @@ Two rules are fixed:
 - A voided attempt does not count toward mastery
 - Nothing is ever removed from a learner's history. This is student academic data
 
-Everything else about voiding is your decision. Four tests in
-`tests/test_voiding.py` cover the two fixed rules. Write tests for the rest.
-
 ### III. Performance
 
 Teachers report that the term timeline page is very slow for learners in the
