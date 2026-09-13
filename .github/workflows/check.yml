@@ -1,0 +1,47 @@
+# Guards the starting state a candidate sees. Fails if a push changes it.
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  starting-state:
+    name: tests report exactly 13 failed, 14 passed
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.13"
+      - run: uv sync
+      - name: run suite and assert the failure count
+        run: |
+          set +e
+          uv run pytest -q > pytest.out 2>&1
+          set -e
+          tail -1 pytest.out
+          grep -qE '^13 failed, 14 passed' pytest.out || {
+            echo "::error::starting state changed. Expected '13 failed, 14 passed'."
+            cat pytest.out
+            exit 1
+          }
+      - name: interviewer files must not be committed
+        run: |
+          if git ls-files | grep -q '^_interviewer/'; then
+            echo "::error::_interviewer/ is tracked. Remove it before merging."
+            exit 1
+          fi
+
+  devcontainer:
+    name: devcontainer builds and claude resolves
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            claude --version
+            uv run pytest -q 2>&1 | tail -1
