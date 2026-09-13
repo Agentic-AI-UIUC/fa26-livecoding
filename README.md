@@ -70,15 +70,11 @@ seq  event
 
 Do not change this rule. Submissions are compared against it exactly.
 
-## The work
+### I. Understand the system
 
-Three parts. Start with the first. Do the other two in whichever order you think
-is right.
-
-### I. Something is broken
-
-One acceptance test fails. Find out why and fix it. This is small. It is here so
-you read the code before you change it.
+Read the code before you change it. Be ready to explain how a learner's history
+is stored, how mastery is computed from it, and what will break first as the
+number of attempts grows. No code in this part.
 
 ### II. Voiding
 
@@ -125,7 +121,7 @@ until that method exists.
 
 ```
 uv run pytest                            # all tests
-uv run pytest tests/test_acceptance.py   # existing behavior. One fails today. All must pass when you are done.
+uv run pytest tests/test_acceptance.py   # existing behavior. These pass today and must keep passing.
 uv run pytest tests/test_voiding.py      # the two fixed rules. Add your own.
 uv run pytest tests/test_performance.py  # the scaling requirement. Slower to run.
 uv run pytest tests/test_bonus.py        # skipped until restore_attempt exists
