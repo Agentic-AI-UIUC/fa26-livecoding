@@ -1,0 +1,16 @@
+{% extends "progress/base.html" %}
+{% block body %}
+<h1>{{ learner_id }}: term timeline</h1>
+<p class="muted">{{ samples }} sample points across the learner's history.</p>
+<table>
+  <tr><th>At event</th><th>Skills touched</th><th>Mastered</th><th style="width:45%"></th></tr>
+  {% for p in points %}
+  <tr>
+    <td>{{ p.seq }}</td>
+    <td>{{ p.touched }}</td>
+    <td class="mastered">{{ p.mastered }}</td>
+    <td><div class="bar"><span style="width: {{ p.mastered_pct }}%"></span></div></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

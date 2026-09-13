@@ -1,0 +1,16 @@
+{% extends "progress/base.html" %}
+{% block body %}
+<h1>Cohort</h1>
+<table>
+  <tr><th>Learner</th><th>Attempts</th><th>Mastered</th><th>Practicing</th><th></th></tr>
+  {% for row in rows %}
+  <tr>
+    <td><a href="/learner/?id={{ row.learner_id }}">{{ row.learner_id }}</a></td>
+    <td>{{ row.attempts }}</td>
+    <td class="mastered">{{ row.mastered }}</td>
+    <td class="practicing">{{ row.practicing }}</td>
+    <td><a href="/learner/timeline/?id={{ row.learner_id }}">timeline</a></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "progress/base.html" %}
+{% block body %}
+<h1>{{ learner_id }}</h1>
+<p class="muted">
+  Mastery as of event {{ at }} of {{ last_seq }}.
+  <a href="/learner/?id={{ learner_id }}&at=0">start</a> ·
+  <a href="/learner/?id={{ learner_id }}">now</a> ·
+  <a href="/learner/timeline/?id={{ learner_id }}">timeline</a>
+</p>
+
+<table>
+  <tr><th>Skill</th><th>Level</th></tr>
+  {% for skill, level in mastery %}
+  <tr><td>{{ skill }}</td><td class="{{ level.value }}">{{ level.value }}</td></tr>
+  {% empty %}
+  <tr><td colspan="2" class="muted">nothing yet</td></tr>
+  {% endfor %}
+</table>
+
+<h2>Recent events</h2>
+<table>
+  <tr><th>#</th><th>Event</th><th>By</th><th>When</th></tr>
+  {% for e in recent %}
+  <tr>
+    <td>{{ e.seq }}</td>
+    <td>
+      {% if e.skill_id %}{{ e.skill_id }}: {% if e.correct %}correct{% else %}incorrect{% endif %}
+      {% else %}voided #{{ e.voided_seq }} ({{ e.reason }}){% endif %}
+    </td>
+    <td>{{ e.actor_id }}</td>
+    <td>{{ e.at|date:"M j H:i" }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}
