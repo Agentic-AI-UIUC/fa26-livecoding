@@ -86,15 +86,11 @@ Two rules are fixed:
 
 Teachers report that the term timeline page is very slow for learners in the
 intensive cohort. Those learners have tens of thousands of attempts. The page
-was fast when every learner had a few hundred.
+was fast when every learner had a few hundred
 
-The requirement:
+For example, computing mastery as of attempt 4,000 must not require replaying every attempt in a 20,000-attempt history
 
-> Computing mastery as of attempt 4,000 must not require replaying every attempt
-> in a 20,000-attempt history.
-
-Whatever you precompute must not make recording new attempts slow. The
-performance tests check this. How you get there is your decision.
+Whatever you precompute must not make recording new attempts slow!
 
 ### III. Bonus: restoring a voided attempt
 
@@ -104,10 +100,6 @@ modifies or removes an existing event, and it records who did it and when. After
 a restore, the attempt counts toward mastery again at every point in history.
 Restoring an attempt that is not currently voided is an error.
 
-Signature: `restore_attempt(learner_id, seq, reason, actor_id, at=None)`,
-returning the new event's `seq`. Tests in `tests/test_bonus.py` are skipped
-until that method exists.
-
 ## Tests
 
 ```
@@ -115,11 +107,7 @@ uv run pytest                            # all tests
 uv run pytest tests/test_acceptance.py   # existing behavior. These pass today and must keep passing.
 uv run pytest tests/test_voiding.py      # the two fixed rules. Add your own.
 uv run pytest tests/test_performance.py  # the scaling requirement. Slower to run.
-uv run pytest tests/test_bonus.py        # skipped until restore_attempt exists
 ```
-
-The acceptance tests define existing behavior. The voiding tests cover only the
-two fixed rules; tests for your own decisions are part of the work.
 
 ## Run it
 
