@@ -129,8 +129,7 @@ class ProgressStore:
         self, learner_id: str, *, offset: int = 0, limit: int | None = None
     ) -> list:
         log = self._events.get(learner_id, [])
-        end = len(log) if limit is None else offset + limit
-        return log[offset:end]
+        return log[offset:limit]
 
     def learners(self) -> list[str]:
         return sorted(self._events)

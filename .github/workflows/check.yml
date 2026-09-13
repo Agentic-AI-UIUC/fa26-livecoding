@@ -8,7 +8,7 @@ on:
 
 jobs:
   starting-state:
-    name: tests report exactly 6 failed, 14 passed
+    name: tests report exactly 7 failed, 13 passed
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,8 +22,8 @@ jobs:
           uv run pytest -q > pytest.out 2>&1
           set -e
           tail -1 pytest.out
-          grep -qE '^6 failed, 14 passed' pytest.out || {
-            echo "::error::starting state changed. Expected '6 failed, 14 passed'."
+          grep -qE '^7 failed, 13 passed' pytest.out || {
+            echo "::error::starting state changed. Expected '7 failed, 13 passed'."
             cat pytest.out
             exit 1
           }

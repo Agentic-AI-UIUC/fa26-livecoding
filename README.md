@@ -70,12 +70,17 @@ seq  event
 
 Do not change this rule. Submissions are compared against it exactly.
 
-## Requirements
+## The work
 
-Both of these are expected. Do them in whichever order you think is right, and
-be ready to say why.
+Three parts. Start with the first. Do the other two in whichever order you think
+is right.
 
-### I. Voiding
+### I. Something is broken
+
+One acceptance test fails. Find out why and fix it. This is small. It is here so
+you read the code before you change it.
+
+### II. Voiding
 
 Sometimes an attempt must stop counting. It was recorded against the wrong
 student, or the tutor served a broken exercise. `void_attempt` was specified
@@ -90,7 +95,7 @@ Two rules are fixed:
 Everything else about voiding is your decision. Four tests in
 `tests/test_voiding.py` cover the two fixed rules. Write tests for the rest.
 
-### II. Performance
+### III. Performance
 
 Teachers report that the term timeline page is very slow for learners in the
 intensive cohort. Those learners have tens of thousands of attempts. The page
@@ -104,7 +109,7 @@ The requirement:
 Whatever you precompute must not make recording new attempts slow. The
 performance tests check this. How you get there is your decision.
 
-## III (Bonus). Restoring a voided attempt
+### IV. Bonus: restoring a voided attempt
 
 A teacher sometimes voids the wrong attempt and needs to undo it. Restoring
 follows the same rules as voiding: it adds a new event to the history, it never
@@ -118,7 +123,7 @@ No tests are provided for this. Write your own.
 
 ```
 uv run pytest                            # all tests
-uv run pytest tests/test_acceptance.py   # existing behavior. These pass today and must keep passing.
+uv run pytest tests/test_acceptance.py   # existing behavior. One fails today. All must pass when you are done.
 uv run pytest tests/test_voiding.py      # the two fixed rules. Add your own.
 uv run pytest tests/test_performance.py  # the scaling requirement. Slower to run.
 ```
