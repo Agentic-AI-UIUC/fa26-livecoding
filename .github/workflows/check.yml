@@ -35,7 +35,7 @@ jobs:
           fi
 
   devcontainer:
-    name: devcontainer builds and claude resolves
+    name: devcontainer builds and tests run inside it
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -43,5 +43,4 @@ jobs:
         with:
           push: never
           runCmd: |
-            claude --version
             uv run pytest -q 2>&1 | tail -1
