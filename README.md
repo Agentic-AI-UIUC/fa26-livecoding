@@ -117,7 +117,9 @@ modifies or removes an existing event, and it records who did it and when. After
 a restore, the attempt counts toward mastery again at every point in history.
 Restoring an attempt that is not currently voided is an error.
 
-No tests are provided for this. Write your own.
+Signature: `restore_attempt(learner_id, seq, reason, actor_id, at=None)`,
+returning the new event's `seq`. Tests in `tests/test_bonus.py` are skipped
+until that method exists.
 
 ## Tests
 
@@ -126,6 +128,7 @@ uv run pytest                            # all tests
 uv run pytest tests/test_acceptance.py   # existing behavior. One fails today. All must pass when you are done.
 uv run pytest tests/test_voiding.py      # the two fixed rules. Add your own.
 uv run pytest tests/test_performance.py  # the scaling requirement. Slower to run.
+uv run pytest tests/test_bonus.py        # skipped until restore_attempt exists
 ```
 
 The acceptance tests define existing behavior. The voiding tests cover only the
