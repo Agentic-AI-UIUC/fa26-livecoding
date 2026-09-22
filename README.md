@@ -208,9 +208,18 @@ uv run pytest tests/test_performance.py  # performance requirements
 The performance suite builds a 20,000-event history and takes longer to run
 than the other tests.
 
-## Run it
+## Setup
+
+The project uses Python 3.13 and `uv`. Install the dependencies with:
 
 ```
 uv sync
+```
+
+Run Python and pytest through `uv run` to use the project's environment. The
+tasks can be completed using the store and tests alone. To explore the optional
+web interface, start the development server:
+
+```
 uv run python manage.py runserver
 ```
