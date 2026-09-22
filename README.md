@@ -157,22 +157,28 @@ The teacher may later open a report for a position before the correction.
 The treatment of that correction in earlier reports is left open, but
 historical reports and comparisons must follow a consistent policy.
 
-### II. Scale
+### II. A slow progress report
 
-Teachers report that the term timeline page is very slow for learners in the
-intensive cohort. Those learners have tens of thousands of attempts. The page
-was fast when every learner had a few hundred.
+A teacher's progress report shows mastery at different points in a learner's
+history. Generating these reports has become slow as histories have grown.
+Improve performance while keeping the results correct, including after
+corrections.
 
-Start the server and open both of these. `ana` has 20,000 attempts. `ben` has
-900.
+For example, Ana's report samples mastery at 400 positions across her
+20,000-attempt history. Generating those points involves the following work:
 
+```python
+# store already contains Ana's 20,000 attempts.
+points = []
+for seq in range(0, 20_000, 50):
+    mastery = store.mastery_at("ana", seq)
+    points.append((seq, mastery))
 ```
-/learner/timeline/?id=ana
-/learner/timeline/?id=ben
-```
 
-`tests/test_performance.py` says what fast enough means. How you get there, and
-what you are willing to pay for it, is yours to decide.
+Each point must reflect mastery at that position under the correction policy.
+Generating this report must be fast the first time as well as on repeated
+requests. The store and tests are sufficient to work on this problem; no web
+server is needed.
 
 ### III. Bonus: undoing a correction
 
