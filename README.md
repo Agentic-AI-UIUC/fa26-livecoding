@@ -193,12 +193,20 @@ with her progress reports reflecting the change.
 
 ## Tests
 
+The acceptance tests describe existing behavior and must continue to pass.
+The voiding and performance tests cover the requested changes; failures in
+those suites are expected in the starting implementation. Add tests for any
+additional behavior your solution introduces.
+
 ```
 uv run pytest                            # all tests
-uv run pytest tests/test_acceptance.py   # existing behavior. These pass today and must keep passing.
-uv run pytest tests/test_voiding.py      # the two rules above. Add your own.
-uv run pytest tests/test_performance.py  # the scaling requirement. Slower to run.
+uv run pytest tests/test_acceptance.py   # existing behavior
+uv run pytest tests/test_voiding.py      # correction requirements
+uv run pytest tests/test_performance.py  # performance requirements
 ```
+
+The performance suite builds a 20,000-event history and takes longer to run
+than the other tests.
 
 ## Run it
 
