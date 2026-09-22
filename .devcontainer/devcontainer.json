@@ -23,8 +23,11 @@
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
         "files.readonlyInclude": {
-          "README.md": true
-        }
+          "README.md": true,
+          "AGENTS.md": true
+        },
+        "chat.useAgentsMdFile": true,
+        "github.copilot.chat.codeGeneration.useInstructionFiles": true
       }
     }
   },
