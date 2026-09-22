@@ -26,7 +26,7 @@ Each learner has one history: an ordered list of events. Every event has a
 position number called `seq`, starting at 0 for that learner. There are two
 kinds of event:
 
-- `Attempt`: a learner tried one skill and was correct or incorrect
+- `Attempt`: a learner tried one skill and was either correct or incorrect
 - `Void`: marks an earlier attempt as not counting
 
 Every event carries `seq`, `learner_id`, `actor_id` for who did it, and `at` for
@@ -111,10 +111,6 @@ for. A skill with no attempts in that range does not appear in the result.
 | `compare(3, 7)` | improved: decimals, PRACTICING to MASTERED. regressed: fractions, MASTERED to PRACTICING |
 | `compare(1, 2)` | newly seen: decimals, UNSEEN to PRACTICING |
 
-## The work
-
-Two parts and a bonus. Do them in whichever order you think is right.
-
 ### I. Voiding
 
 Sometimes an attempt must stop counting. It was recorded against the wrong
@@ -148,10 +144,7 @@ Whatever you precompute must not make recording new attempts slow!
 ### III. Bonus: restoring a voided attempt
 
 A teacher sometimes voids the wrong attempt and needs to undo it. Restoring
-follows the same rules as voiding: it adds a new event to the history, it never
-modifies or removes an existing event, and it records who did it and when. After
-a restore, the attempt counts toward mastery again at every point in history.
-Restoring an attempt that is not currently voided is an error.
+follows the same two rules as voiding.
 
 ## Tests
 
