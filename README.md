@@ -26,9 +26,16 @@ Each learner has one history: an ordered list of events. Every event has a
 position number called `seq`, starting at 0 for that learner. There are two
 kinds of event:
 
-- `Attempt`: a learner tried one skill and was correct or incorrect. Records who
-  generated it (a teacher or the AI tutor) and when
-- `Void`: marks an earlier attempt as not counting. Records who voided it and why
+- `Attempt`: a learner tried one skill and was correct or incorrect
+- `Void`: marks an earlier attempt as not counting
+
+Every event carries `seq`, `learner_id`, `actor_id` for who did it, and `at` for
+when. Beyond that:
+
+| Event | Its own fields |
+|---|---|
+| `Attempt` | `skill_id`, `correct`, `source` which is either a teacher or the AI tutor |
+| `Void` | `voided_seq` for the attempt it voids, and `reason` |
 
 Nothing is ever removed from a history. New events are only added to the end.
 
@@ -70,8 +77,6 @@ seq  event
 3    fractions  incorrect    mastery_at(3) -> PRACTICING
 4    fractions  correct      mastery_at(4) -> PRACTICING  (last three: correct, incorrect, correct)
 ```
-
-Do not change this rule. Submissions are compared against it exactly.
 
 ## Worked example
 
