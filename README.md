@@ -111,19 +111,26 @@ for. A skill with no attempts in that range does not appear in the result.
 | `compare(3, 7)` | improved: decimals, PRACTICING to MASTERED. regressed: fractions, MASTERED to PRACTICING |
 | `compare(1, 2)` | newly seen: decimals, UNSEEN to PRACTICING |
 
-### I. Voiding
+## The work
 
-Sometimes an attempt must stop counting. It was recorded against the wrong
-student, or the tutor served a broken exercise. `void_attempt` was specified
-last spring and never implemented. Calling it currently raises
-`NotImplementedError`.
+Two parts and a bonus. Do them in whichever order you think is right.
 
-Two rules are fixed:
+### I. Correcting the record
 
-- A voided attempt does not count toward mastery
-- Nothing is ever removed from a learner's history. This is student academic data
+Attempts get recorded against the wrong student. The tutor serves a broken
+exercise. A teacher needs a way to make an attempt stop counting.
 
-### II. Performance
+Two things are not negotiable:
+
+- An attempt that has been corrected does not count toward mastery
+- Nothing is ever removed from a learner's history. This is student academic
+  data, and a researcher needs to be able to reconstruct what happened
+
+Everything else is a design decision. `store.py` has a `void_attempt` stub from
+a spec written last spring, and `tests/test_voiding.py` holds four tests against
+the two rules above. Take that shape or argue for a different one.
+
+### II. Scale
 
 Teachers report that the term timeline page is very slow for learners in the
 intensive cohort. Those learners have tens of thousands of attempts. The page
@@ -137,21 +144,20 @@ Start the server and open both of these. `ana` has 20,000 attempts. `ben` has
 /learner/timeline/?id=ben
 ```
 
-For example, computing mastery as of attempt 4,000 must not require replaying every attempt in a 20,000-attempt history
+`tests/test_performance.py` says what fast enough means. How you get there, and
+what you are willing to pay for it, is yours to decide.
 
-Whatever you precompute must not make recording new attempts slow!
+### III. Bonus: undoing a correction
 
-### III. Bonus: restoring a voided attempt
-
-A teacher sometimes voids the wrong attempt and needs to undo it. Restoring
-follows the same two rules as voiding.
+A teacher sometimes corrects the wrong attempt and needs to undo it. The same
+two rules apply.
 
 ## Tests
 
 ```
 uv run pytest                            # all tests
 uv run pytest tests/test_acceptance.py   # existing behavior. These pass today and must keep passing.
-uv run pytest tests/test_voiding.py      # the two fixed rules. Add your own.
+uv run pytest tests/test_voiding.py      # the two rules above. Add your own.
 uv run pytest tests/test_performance.py  # the scaling requirement. Slower to run.
 ```
 
