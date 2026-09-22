@@ -121,24 +121,41 @@ For readability, the calls below omit the learner argument.
 | `compare(3, 7)` | Decimals improved from PRACTICING to MASTERED; fractions regressed from MASTERED to PRACTICING. |
 | `compare(1, 2)` | Decimals is newly seen, moving from UNSEEN to PRACTICING. |
 
-## The work
-
-Two parts and a bonus. Do them in whichever order you think is right.
+## The tasks
 
 ### I. Correcting the record
 
-Attempts get recorded against the wrong student. The tutor serves a broken
-exercise. A teacher needs a way to make an attempt stop counting.
+An attempt may be recorded against the wrong learner, or the tutor may present
+a broken exercise. Teachers need a way to exclude these attempts from mastery
+calculations while preserving a record of what happened.
 
-Two things are not negotiable:
+Corrections must satisfy two requirements:
 
-- An attempt that has been corrected does not count toward mastery
-- Nothing is ever removed from a learner's history. This is student academic
-  data, and a researcher needs to be able to reconstruct what happened
+- An excluded attempt does not count toward mastery while the correction is in effect.
+- Nothing is removed from the learner's history, so researchers can reconstruct
+  the original attempt and any subsequent corrections.
 
-Everything else is a design decision. `store.py` has a `void_attempt` stub from
-a spec written last spring, and `tests/test_voiding.py` holds four tests against
-the two rules above. Take that shape or argue for a different one.
+Make corrections work throughout the progress tracker, including current
+mastery, historical reports, and comparisons.
+
+For example, the following learner answers three fractions questions correctly
+before a teacher excludes the second attempt. Each row shows current mastery
+immediately after the event is recorded:
+
+| seq | event | current fractions mastery |
+|---|---|---|
+| 0 | correct attempt | PRACTICING |
+| 1 | correct attempt | PRACTICING |
+| 2 | correct attempt | MASTERED |
+| 3 | correction: attempt 1 no longer counts | PRACTICING |
+
+All four events remain in the history. After the correction, only attempts 0
+and 2 count, leaving the learner with two correct attempts and a current level
+of PRACTICING.
+
+The teacher may later open a report for a position before the correction.
+The treatment of that correction in earlier reports is left open, but
+historical reports and comparisons must follow a consistent policy.
 
 ### II. Scale
 
