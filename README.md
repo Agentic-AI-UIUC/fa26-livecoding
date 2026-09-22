@@ -182,8 +182,14 @@ server is needed.
 
 ### III. Bonus: undoing a correction
 
-A teacher sometimes corrects the wrong attempt and needs to undo it. The same
-two rules apply.
+Teachers sometimes make a correction by mistake and need to reverse it.
+Support undoing a correction so the original attempt counts again, while
+preserving the record of both the correction and its reversal.
+
+For example, a teacher excludes Ana's second fractions attempt and later
+realizes it was valid. By then, Ana has completed several more attempts.
+Restoring the excluded attempt should make it count in its original position,
+with her progress reports reflecting the change.
 
 ## Tests
 
