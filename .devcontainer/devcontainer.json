@@ -28,7 +28,25 @@
           "AGENTS.md": true
         },
         "chat.useAgentsMdFile": true,
-        "github.copilot.chat.codeGeneration.useInstructionFiles": true
+        "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+        "search.exclude": {
+          "**/.venv": true,
+          "**/__pycache__": true,
+          "**/.pytest_cache": true,
+          "**/.ruff_cache": true,
+          "**/uv.lock": true,
+          "**/.git": true
+        },
+        "files.watcherExclude": {
+          "**/.venv": true,
+          "**/__pycache__": true,
+          "**/.pytest_cache": true,
+          "**/.ruff_cache": true,
+          "**/uv.lock": true,
+          "**/.git": true
+        },
+        "search.useIgnoreFiles": true,
+        "search.followSymlinks": false
       }
     }
   },

@@ -34,6 +34,20 @@ tutorlab/               Django settings and urls
 tests/                  acceptance, voiding, performance
 ```
 
+## Scope
+
+Everything needed for this work is inside this repository. The workspace root is
+the directory containing `pyproject.toml`.
+
+- Do not read, search, or list files outside the workspace root. That includes
+  `/`, `/home`, `/usr`, `/tmp`, and any parent of the workspace.
+- Do not search inside `.venv`, `__pycache__`, `.pytest_cache`, or `uv.lock`.
+  These hold installed dependencies and build artifacts, not project code.
+- The project is four directories: `progress/`, `tutorlab/`, `tests/`, and
+  `.devcontainer/`. If a file is not under one of those or in the repository
+  root, it is not relevant.
+- Run commands from the workspace root. Do not `cd` above it.
+
 ## Conventions
 
 Match the surrounding code. Type hints on public methods, frozen dataclasses for
