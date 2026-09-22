@@ -43,6 +43,9 @@ Nothing is ever removed from a history. New events are only added to the end.
 | `compare(learner, from_seq, to_seq)` | which skills improved, regressed, or were newly seen |
 | `history(learner, offset, limit)` | the events, in order |
 
+`tests/test_acceptance.py` shows each of these methods with concrete values. It
+is the most precise description of the current behavior.
+
 ## How mastery works
 
 Mastery is computed per skill, from that learner's non-voided attempts on that
