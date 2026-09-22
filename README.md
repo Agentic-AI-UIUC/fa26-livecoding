@@ -73,6 +73,43 @@ seq  event
 
 Do not change this rule. Submissions are compared against it exactly.
 
+## Worked example
+
+One learner, two skills, eight attempts.
+
+| seq | skill | result |
+|---|---|---|
+| 0 | fractions | correct |
+| 1 | fractions | correct |
+| 2 | decimals | incorrect |
+| 3 | fractions | correct |
+| 4 | decimals | correct |
+| 5 | decimals | correct |
+| 6 | fractions | incorrect |
+| 7 | decimals | correct |
+
+`mastery_at` looks only at events from 0 up to and including the position asked
+for. A skill with no attempts in that range does not appear in the result.
+
+| Call | Result | Why |
+|---|---|---|
+| `mastery_at(1)` | fractions PRACTICING | two correct is not three. decimals not attempted yet |
+| `mastery_at(2)` | fractions PRACTICING, decimals PRACTICING | decimals now has one attempt |
+| `mastery_at(3)` | fractions MASTERED, decimals PRACTICING | fractions 0, 1, 3 are all correct |
+| `mastery_at(6)` | fractions PRACTICING, decimals PRACTICING | fractions 1, 3, 6 includes an incorrect |
+| `mastery_at(7)` | fractions PRACTICING, decimals MASTERED | decimals 4, 5, 7 are all correct |
+
+`compare` reports only the skills whose level differs between the two positions.
+
+| Call | Result |
+|---|---|
+| `compare(3, 7)` | improved: decimals, PRACTICING to MASTERED. regressed: fractions, MASTERED to PRACTICING |
+| `compare(1, 2)` | newly seen: decimals, UNSEEN to PRACTICING |
+
+## The work
+
+Two parts and a bonus. Do them in whichever order you think is right.
+
 ### I. Voiding
 
 Sometimes an attempt must stop counting. It was recorded against the wrong
@@ -89,7 +126,15 @@ Two rules are fixed:
 
 Teachers report that the term timeline page is very slow for learners in the
 intensive cohort. Those learners have tens of thousands of attempts. The page
-was fast when every learner had a few hundred
+was fast when every learner had a few hundred.
+
+Start the server and open both of these. `ana` has 20,000 attempts. `ben` has
+900.
+
+```
+/learner/timeline/?id=ana
+/learner/timeline/?id=ben
+```
 
 For example, computing mastery as of attempt 4,000 must not require replaying every attempt in a 20,000-attempt history
 
