@@ -9,8 +9,8 @@ Teachers use TutorLab to review a learner's progress, look back at earlier
 reports, and see what has changed. Researchers replay learners' histories to
 evaluate whether the tutor's exercise choices helped them learn.
 
-All data is held in memory; there is no database. The optional web interface
-loads a demo cohort when the server starts.
+All data is held in memory, so there is no database. There is also an optional web interface that will
+load a demo cohort when the server starts.
 
 ## Layout
 
@@ -86,7 +86,7 @@ seq  event
 
 ## Worked example
 
-The following history shows a learner making eight attempts across two skills.
+The history below shows a learner making eight attempts across two skills: **fractions** and **decimals**
 
 | seq | skill | result |
 |---|---|---|
@@ -134,7 +134,7 @@ Corrections must satisfy two requirements:
 - Nothing is removed from the learner's history, so researchers can reconstruct
   the original attempt and any subsequent corrections.
 
-Make corrections work throughout the progress tracker, including current
+Make sure your corrections work throughout the progress tracker, including current
 mastery, historical reports, and comparisons.
 
 For example, the following learner answers three fractions questions correctly
@@ -177,8 +177,7 @@ for seq in range(0, 20_000, 50):
 
 Each point must reflect mastery at that position under the correction policy.
 Generating this report must be fast the first time as well as on repeated
-requests. The store and tests are sufficient to work on this problem; no web
-server is needed.
+requests.
 
 ### III. Bonus: undoing a correction
 
@@ -190,6 +189,27 @@ For example, a teacher excludes Ana's second fractions attempt and later
 realizes it was valid. By then, Ana has completed several more attempts.
 Restoring the excluded attempt should make it count in its original position,
 with her progress reports reflecting the change.
+
+Each row shows current fractions mastery immediately after the event is
+recorded:
+
+| seq | event | counted fractions attempts | current fractions mastery |
+|---|---|---|---|
+| 0 | correct attempt | 0 | PRACTICING |
+| 1 | correct attempt | 0, 1 | PRACTICING |
+| 2 | correction: attempt 1 no longer counts | 0 | PRACTICING |
+| 3 | incorrect attempt | 0, 3 | PRACTICING |
+| 4 | correct attempt | 0, 3, 4 | PRACTICING |
+| 5 | correct attempt | 0, 3, 4, 5 | PRACTICING |
+| 6 | undo correction 2: attempt 1 counts again | 0, 1, 3, 4, 5 | PRACTICING |
+
+All seven events remain in the history, including both the correction and its
+reversal. The restored attempt counts at seq 1, not seq 6:
+
+```
+original position:  0, 1, 3, 4, 5   last three: incorrect, correct, correct  -> PRACTICING
+appended at undo:   0, 3, 4, 5, 1   last three: correct, correct, correct    -> MASTERED (wrong)
+```
 
 ## Tests
 
