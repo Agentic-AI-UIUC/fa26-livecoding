@@ -13,6 +13,7 @@ class MasteryLevel(str, Enum):
 
 class Source(str, Enum):
     """What generated an attempt."""
+
     TEACHER = "teacher"
     AI_TUTOR = "ai_tutor"
 

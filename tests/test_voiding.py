@@ -4,14 +4,14 @@ Everything else about voiding is a decision you make. Put your decisions in
 tests of your own, in this file or a new one.
 """
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from progress.models import Attempt, MasteryLevel, Source
 from progress.store import ProgressStore
 
-T0 = datetime(2026, 9, 1, tzinfo=timezone.utc)
+T0 = datetime(2026, 9, 1, tzinfo=UTC)
 
 
 def at(n: int) -> datetime:
@@ -24,11 +24,15 @@ def store() -> ProgressStore:
 
 
 def attempt(store, learner, skill, correct, n):
-    return store.record_attempt(learner, skill, correct, Source.AI_TUTOR, "tutor-1", at(n))
+    return store.record_attempt(
+        learner, skill, correct, Source.AI_TUTOR, "tutor-1", at(n)
+    )
 
 
 def void(store, learner, seq, n):
-    return store.void_attempt(learner, seq, "recorded against the wrong student", "ms-okafor", at(n))
+    return store.void_attempt(
+        learner, seq, "recorded against the wrong student", "ms-okafor", at(n)
+    )
 
 
 def test_void_returns_a_new_position(store):

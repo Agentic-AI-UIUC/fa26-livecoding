@@ -2,14 +2,14 @@
 
 import random
 import time
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from progress.models import Source
 from progress.store import ProgressStore
 
-T0 = datetime(2026, 9, 1, tzinfo=timezone.utc)
+T0 = datetime(2026, 9, 1, tzinfo=UTC)
 N_ATTEMPTS = 20_000
 N_SKILLS = 60
 
@@ -89,7 +89,11 @@ def test_recording_stays_fast_as_history_grows(big_store):
         start = time.perf_counter()
         for i in range(n):
             store.record_attempt(
-                "ben", f"skill-{i % N_SKILLS}", True, Source.AI_TUTOR, "tutor-1",
+                "ben",
+                f"skill-{i % N_SKILLS}",
+                True,
+                Source.AI_TUTOR,
+                "tutor-1",
                 T0 + timedelta(seconds=i),
             )
         return time.perf_counter() - start

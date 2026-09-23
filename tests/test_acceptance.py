@@ -1,13 +1,13 @@
 """The contract. These pass today and must keep passing."""
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
 from progress.models import MasteryLevel, Source
 from progress.store import ProgressStore
 
-T0 = datetime(2026, 9, 1, tzinfo=timezone.utc)
+T0 = datetime(2026, 9, 1, tzinfo=UTC)
 
 
 def at(n: int) -> datetime:

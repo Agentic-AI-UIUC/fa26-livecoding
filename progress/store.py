@@ -6,7 +6,7 @@ hundred attempts. Learners in the intensive program now have tens of thousands.
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from progress.models import (
     Attempt,
@@ -14,7 +14,7 @@ from progress.models import (
     ProgressDiff,
     SkillChange,
     Source,
-    Void,
+    Void,  # noqa: F401  (used by the voiding exercise)
 )
 
 MASTERY_STREAK = 3
@@ -44,7 +44,7 @@ class ProgressStore:
             correct=correct,
             source=source,
             actor_id=actor_id,
-            at=at or datetime.now(timezone.utc),
+            at=at or datetime.now(UTC),
         )
         log.append(event)
         return event.seq
@@ -72,10 +72,7 @@ class ProgressStore:
             if isinstance(event, Attempt):
                 streaks.setdefault(event.skill_id, []).append(event.correct)
 
-        return {
-            skill_id: self._level(results)
-            for skill_id, results in streaks.items()
-        }
+        return {skill_id: self._level(results) for skill_id, results in streaks.items()}
 
     def current_mastery(self, learner_id: str) -> dict[str, MasteryLevel]:
         return self.mastery_at(learner_id, len(self._events.get(learner_id, [])) - 1)
@@ -115,7 +112,7 @@ class ProgressStore:
             else:
                 regressed.append(change)
 
-        key = lambda c: c.skill_id  # noqa: E731
+        key = lambda c: c.skill_id
         return ProgressDiff(
             learner_id=learner_id,
             from_seq=from_seq,

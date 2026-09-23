@@ -3,17 +3,27 @@
 from __future__ import annotations
 
 import random
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from functools import lru_cache
 
 from progress.models import Source
 from progress.store import ProgressStore
 
-T0 = datetime(2026, 1, 12, tzinfo=timezone.utc)
+T0 = datetime(2026, 1, 12, tzinfo=UTC)
 
 SKILLS = [
-    "fractions", "decimals", "ratios", "percent", "neg-numbers", "exponents",
-    "linear-eq", "slope", "systems", "quadratics", "factoring", "functions",
+    "fractions",
+    "decimals",
+    "ratios",
+    "percent",
+    "neg-numbers",
+    "exponents",
+    "linear-eq",
+    "slope",
+    "systems",
+    "quadratics",
+    "factoring",
+    "functions",
 ]
 
 COHORT = [
