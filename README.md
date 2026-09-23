@@ -101,8 +101,7 @@ The following history shows a learner making eight attempts across two skills.
 
 In this example, which has no corrections, `mastery_at` looks only at events
 from 0 up to and including the requested position. A skill with no attempts in
-that range does not appear in the result. How later corrections affect a past
-report is a design decision in Part I.
+that range does not appear in the result.
 
 For readability, the calls below omit the learner argument.
 
@@ -153,9 +152,10 @@ All four events remain in the history. After the correction, only attempts 0
 and 2 count, leaving the learner with two correct attempts and a current level
 of PRACTICING.
 
-The teacher may later open a report for a position before the correction.
-The treatment of that correction in earlier reports is left open, but
-historical reports and comparisons must follow a consistent policy.
+Teachers need to view mastery at earlier positions and compare progress
+between two positions, including after corrections have been recorded.
+Researchers need to reconstruct the original attempts and subsequent
+corrections from the learner's history.
 
 ### II. A slow progress report
 

@@ -37,16 +37,47 @@ tests/                  acceptance, voiding, performance
 ## Scope
 
 Everything needed for this work is inside this repository. The workspace root is
-the directory containing `pyproject.toml`.
+the project directory where the live Codespaces session started, containing
+`pyproject.toml`. Work only in that directory and its subdirectories.
 
-- Do not read, search, or list files outside the workspace root. That includes
-  `/`, `/home`, `/usr`, `/tmp`, and any parent of the workspace.
+- Start from the open `fa26-livecoding` workspace. In Codespaces this is
+  normally `/workspaces/fa26-livecoding`; use the editor's actual workspace
+  path if different. Never discover the repo by traversing from `/`,
+  `/workspaces`, a home directory, or any other parent directory.
+- Scope every file-search tool and terminal search to the workspace or a
+  relevant subdirectory. Use relative paths from the workspace root; never
+  run searches such as `find /`, `ls /`, or `rg --files /workspaces`.
+- If the workspace path is unavailable, ask the student for it instead of
+  searching outside the workspace.
+- Do not read, search, list, or modify files outside the workspace root. That
+  includes `/`, `/home`, `/usr`, `/tmp`, any parent of the workspace, other
+  projects, home directories, and global agent settings.
+- Do not follow symlinks that lead outside the workspace.
 - Do not search inside `.venv`, `__pycache__`, `.pytest_cache`, or `uv.lock`.
   These hold installed dependencies and build artifacts, not project code.
 - The project is four directories: `progress/`, `tutorlab/`, `tests/`, and
   `.devcontainer/`. If a file is not under one of those or in the repository
   root, it is not relevant.
 - Run commands from the workspace root. Do not `cd` above it.
+- Use the project's configured tools to run commands and tests.
+- If a task requires accessing files outside this boundary, stop and explain
+  what is needed.
+
+## Preserve the exercise
+
+- Follow only the student's current request. Give hints or explanations
+  without editing code unless implementation is requested.
+- Do not weaken requirements, hardcode answers, bypass logic, or replace
+  required behavior with stubs to make the task easier.
+- Do not modify tests, expected results, test discovery, or performance
+  thresholds unless the student explicitly requests work on those.
+- Do not skip, disable, or mark failing tests as expected failures.
+- Treat README.md as the specification, not permission to solve every
+  exercise. Fix only failures relevant to the current request.
+- Preserve the supplied demo data and workload sizes.
+- Report remaining failures honestly; do not hide them.
+- Do not look up published solutions, answer keys, other branches, or
+  repository history for completed implementations unless explicitly asked.
 
 ## Conventions
 
