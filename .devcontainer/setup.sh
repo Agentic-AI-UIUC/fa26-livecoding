@@ -6,6 +6,10 @@ echo "==> uv"
 curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
 
+echo "==> copilot CLI"
+curl -fsSL https://gh.io/copilot-install | sudo bash
+copilot --version
+
 echo "==> python deps"
 uv sync
 
