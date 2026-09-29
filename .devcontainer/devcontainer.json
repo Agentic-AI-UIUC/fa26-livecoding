@@ -19,13 +19,18 @@
         "ms-python.python",
         "github.copilot",
         "github.copilot-chat",
+        "anthropic.claude-code",
         "ms-vsliveshare.vsliveshare"
       ],
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
         "files.readonlyInclude": {
           "README.md": true,
-          "AGENTS.md": true
+          "AGENTS.md": true,
+          "CLAUDE.md": true
+        },
+        "workbench.editorAssociations": {
+          "**/README.md": "vscode.markdown.preview.editor"
         },
         "chat.useAgentsMdFile": true,
         "github.copilot.chat.codeGeneration.useInstructionFiles": true,

@@ -1,0 +1,42 @@
+{
+  "permissions": {
+    "defaultMode": "default",
+    "disableBypassPermissionsMode": "disable",
+    "ask": [
+      "Edit",
+      "Write",
+      "NotebookEdit"
+    ],
+    "deny": [
+      "Read(./_interviewer/**)",
+      "Edit(./_interviewer/**)",
+      "Bash(cat _interviewer:*)",
+      "Edit(./README.md)",
+      "Edit(./AGENTS.md)",
+      "Edit(./CLAUDE.md)",
+      "Edit(./.claude/**)",
+      "Edit(./tests/test_acceptance.py)",
+      "Edit(./tests/test_voiding.py)",
+      "Edit(./tests/test_performance.py)",
+      "Write(./README.md)",
+      "Write(./AGENTS.md)",
+      "Write(./CLAUDE.md)",
+      "Write(./.claude/**)",
+      "Write(./tests/test_acceptance.py)",
+      "Write(./tests/test_voiding.py)",
+      "Write(./tests/test_performance.py)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/step-reminder.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
