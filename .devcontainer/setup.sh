@@ -10,16 +10,12 @@ echo "==> copilot CLI"
 curl -fsSL https://gh.io/copilot-install | sudo bash
 copilot --version
 
-echo "==> claude code CLI"
-curl -fsSL https://claude.ai/install.sh | bash
-claude --version
-
 echo "==> python deps"
 uv sync
 
 echo "==> lock the spec"
-chmod 444 README.md AGENTS.md CLAUDE.md
-chmod +x .claude/hooks/step-reminder.sh
+chmod 444 README.md AGENTS.md .github/copilot-instructions.md \
+  tests/test_acceptance.py tests/test_voiding.py tests/test_performance.py
 
 echo "==> verifying"
 uv run python -c "import django; print('django', django.get_version())"

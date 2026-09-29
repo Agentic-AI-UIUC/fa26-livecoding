@@ -19,7 +19,6 @@
         "ms-python.python",
         "github.copilot",
         "github.copilot-chat",
-        "anthropic.claude-code",
         "ms-vsliveshare.vsliveshare"
       ],
       "settings": {
@@ -27,14 +26,23 @@
         "files.readonlyInclude": {
           "README.md": true,
           "AGENTS.md": true,
-          "CLAUDE.md": true
+          ".github/copilot-instructions.md": true,
+          ".github/hooks/**": true,
+          "tests/test_acceptance.py": true,
+          "tests/test_voiding.py": true,
+          "tests/test_performance.py": true
+        },
+        "files.exclude": {
+          "**/_interviewer": true
         },
         "workbench.editorAssociations": {
           "**/README.md": "vscode.markdown.preview.editor"
         },
         "chat.useAgentsMdFile": true,
         "github.copilot.chat.codeGeneration.useInstructionFiles": true,
+        "chat.useHooks": true,
         "search.exclude": {
+          "**/_interviewer": true,
           "**/.venv": true,
           "**/__pycache__": true,
           "**/.pytest_cache": true,

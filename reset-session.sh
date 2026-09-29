@@ -5,15 +5,15 @@
 #
 # 1. Archives the candidate's work to _interviewer/sessions/<id>-<timestamp>/:
 #    full diff vs. the baseline (untracked files included), commit log, and the
-#    Claude Code transcripts/memory for this workspace.
+#    Copilot CLI sessions and prompt history.
 # 2. Restores the repo to the `interview-baseline` tag and removes untracked
 #    files. Ignored paths (_interviewer/, .venv/) are kept.
-# 3. Clears Claude Code transcripts and memory for this workspace, so the next
-#    candidate can't --resume or recall the previous session.
+# 3. Clears Copilot CLI sessions and prompt history, so the next candidate
+#    can't --resume or recall the previous session.
 # 4. Stops any running dev server and clears Python caches.
 #
-# One-time setup: commit AGENTS.md, CLAUDE.md, .claude/ and everything else the
-# candidate should start from, then run:
+# One-time setup: commit AGENTS.md, .github/copilot-instructions.md,
+# .github/hooks/ and everything else the candidate should start from, then run:
 #     git tag -f interview-baseline
 # Re-run that command whenever you change the baseline on purpose.
 
@@ -44,7 +44,7 @@ if ! git rev-parse -q --verify "refs/tags/$BASELINE" >/dev/null; then
   echo "No '$BASELINE' tag. Commit the starting state, then: git tag $BASELINE" >&2
   exit 1
 fi
-for must in AGENTS.md CLAUDE.md .claude/settings.json; do
+for must in AGENTS.md .github/copilot-instructions.md .github/hooks/interview.json .github/hooks/interview_hook.py; do
   if ! git cat-file -e "$BASELINE:$must" 2>/dev/null; then
     echo "Baseline is missing $must; resetting would delete it. Commit it and re-tag." >&2
     exit 1
@@ -53,12 +53,12 @@ done
 
 STAMP="$(date +%Y%m%d-%H%M%S)"
 ARCHIVE="$ROOT/_interviewer/sessions/$CANDIDATE-$STAMP"
-CLAUDE_PROJECT="$HOME/.claude/projects/$(printf '%s' "$ROOT" | sed 's#[^A-Za-z0-9]#-#g')"
+COPILOT_DIR="${COPILOT_HOME:-$HOME/.copilot}"
 
 echo "Candidate:   $CANDIDATE"
 echo "Archive to:  $ARCHIVE"
 echo "Reset to:    $BASELINE ($(git rev-parse --short "$BASELINE"))"
-echo "Clear:       $CLAUDE_PROJECT"
+echo "Clear:       Copilot CLI sessions and history in $COPILOT_DIR"
 if [[ $ASSUME_YES -eq 0 ]]; then
   read -r -p "Proceed? [y/N] " reply
   [[ "$reply" =~ ^[Yy]$ ]] || { echo "Aborted."; exit 1; }
@@ -79,18 +79,14 @@ GIT_INDEX_FILE="$TMP_INDEX" git diff --cached --stat "$BASELINE" > "$ARCHIVE/cha
 git log --oneline "$BASELINE..HEAD" > "$ARCHIVE/commits.txt" 2>/dev/null || true
 git branch --list > "$ARCHIVE/branches.txt"
 
-if [[ -d "$CLAUDE_PROJECT" ]]; then
-  cp -R "$CLAUDE_PROJECT" "$ARCHIVE/claude-project"
-fi
-
 # --- 2. Restore the repo ------------------------------------------------------
 pkill -f "manage.py runserver" 2>/dev/null || true
 
 git checkout -q -f -B main "$BASELINE"
 git clean -q -fd          # untracked files only; ignored paths are kept
 git stash clear
-chmod 444 README.md AGENTS.md CLAUDE.md   # as in .devcontainer/setup.sh
-chmod +x .claude/hooks/step-reminder.sh
+chmod 444 README.md AGENTS.md .github/copilot-instructions.md \
+  tests/test_acceptance.py tests/test_voiding.py tests/test_performance.py   # as in .devcontainer/setup.sh
 
 for b in $(git for-each-ref --format='%(refname:short)' refs/heads/); do
   [[ "$b" == "main" ]] || git branch -q -D "$b"
@@ -100,18 +96,14 @@ find "$ROOT" -path "$ROOT/.venv" -prune -o -type d -name __pycache__ -print0 \
   | xargs -0 rm -rf
 rm -rf "$ROOT/.pytest_cache" "$ROOT/.ruff_cache"
 
-# --- 3. Clear Claude Code state ---------------------------------------------------
-# Per-workspace transcripts and memory, plus global prompt history (up-arrow
-# recall) and per-session scratch state. This Codespace is interview-only, so
-# clearing the global files is safe.
-if [[ -d "$CLAUDE_PROJECT" ]]; then
-  rm -rf "$CLAUDE_PROJECT"
-  mkdir -p "$CLAUDE_PROJECT/memory"
-fi
-for p in history.jsonl todos file-history shell-snapshots session-env; do
-  if [[ -e "$HOME/.claude/$p" ]]; then
-    cp -R "$HOME/.claude/$p" "$ARCHIVE/claude-$p" 2>/dev/null || true
-    rm -rf "${HOME:?}/.claude/$p"
+# --- 3. Clear Copilot CLI state ------------------------------------------------
+# Saved sessions (--resume/--continue), prompt history (up-arrow recall) and
+# logs. Config and login are left alone. This Codespace is interview-only, so
+# clearing these global files is safe.
+for p in session-state history-session-state command-history-state.json logs; do
+  if [[ -e "$COPILOT_DIR/$p" ]]; then
+    cp -R "$COPILOT_DIR/$p" "$ARCHIVE/copilot-$p" 2>/dev/null || true
+    rm -rf "${COPILOT_DIR:?}/$p"
   fi
 done
 
@@ -132,6 +124,9 @@ fi
 cat <<'EOF'
 
 Manual steps:
-  - Close the Claude Code panel / terminals and start a new session.
+  - Close Copilot CLI terminals and delete the previous candidate's sessions
+    from the Copilot Chat history in VS Code.
+  - Sign the previous candidate out of Copilot (VS Code Accounts menu, and
+    /logout in Copilot CLI).
   - Close any open editor tabs from the previous candidate.
 EOF
